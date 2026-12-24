@@ -32,7 +32,7 @@ Run it with `python evaluate.py`.
 
 ## Limitations
 
-- It can miss first names that are also places such as Charlotte or Jordan
--It will sometimes hide extra words next to the name
+- It can miss first names that are also places, such as Charlotte or Jordan.
+- It sometimes hides extra words next to a name.
+- The test set is small, with only 18 names.
 - It does not catch SSNs without dashes yet.
--The test set is small, only 18 names
