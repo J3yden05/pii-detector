@@ -17,3 +17,6 @@ def test_email():
 
 def test_ssn_with_dashes():
     assert redact("000-12-3456") == "[SSN]"
+
+def test_name_and_phone():
+    assert redact("Maria Lopez called 704-555-0123") == "[NAME] called [PHONE]"

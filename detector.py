@@ -1,4 +1,7 @@
 import re
+import spacy
+
+nlp = spacy.load("en_core_web_sm")
 
 EMAIL = r"[\w.+-]+@[\w-]+\.[\w.-]*\w"
 PHONE = r"\(?\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}"
@@ -13,10 +16,19 @@ def find_phones(text):
 def find_ssns(text):
     return re.findall(SSN, text)
 
+def find_names(text):
+    names = []
+    for ent in nlp(text).ents:
+        if ent.label_ == "PERSON":
+            names.append(ent.text)
+    return names
+
 def redact(text):
     text = re.sub(EMAIL, "[EMAIL]", text)
     text = re.sub(PHONE, "[PHONE]", text)
     text = re.sub(SSN, "[SSN]", text)
+    for name in find_names(text):
+        text = text.replace(name, "[NAME]")
     return text
 
 
