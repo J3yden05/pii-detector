@@ -1,7 +1,7 @@
 import re
 import spacy
 
-nlp = spacy.load("en_core_web_sm")
+nlp = spacy.load("en_core_web_lg")
 
 EMAIL = r"[\w.+-]+@[\w-]+\.[\w.-]*\w"
 PHONE = r"\(?\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}"
